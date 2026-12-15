@@ -173,7 +173,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
   <div class="years go" style="--d:.3s" id="years"></div>
   <div class="wrap">
     <div class="side">
-      <p>Spent so far, with instalments</p><div class="v" id="spent">$0.00B</div>
+      <p>Spent so far, paid upfront</p><div class="v" id="spent">$0.00B</div>
       <div class="meter"><div id="bar"></div></div>
       <ul id="log"></ul>
     </div>
@@ -242,12 +242,12 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
 </style>
 <section class="scene">
   <h2 class="go">Paying everything upfront would blow the 2027 budget</h2>
-  <p class="sub go" style="--d:.15s">Yearly cost of the same plan with no instalments: every purchase paid in full in the year it's bought, plus running costs</p>
+  <p class="sub go" style="--d:.15s">Yearly cost of the plan paid upfront: every purchase paid in full in the year it's bought, plus running costs</p>
   <div class="wrap">
     <div class="side">
       <div class="go" style="--d:.4s"><p>Total paid upfront, 2027 to 2031</p><div class="v" data-n="9.99" data-f="b2">$0B</div></div>
       <div class="go" style="--d:.8s"><p>Bill in 2027 alone</p><div class="v a" data-n="7.11" data-f="b2">$0B</div><p style="margin:-14px 0 16px">4.7 times the defence budget</p></div>
-      <div class="go" style="--d:1.2s"><p>Extra cost of instalments</p><div class="v" data-n="0.66" data-f="b2">$0B</div><p style="margin:-14px 0 16px">the 10% fee, for a smooth ~$2.1B a year</p></div>
+      <div class="go" style="--d:1.2s"><p>Running costs from 2029</p><div class="v" data-n="0.67" data-f="b2">$0B</div><p style="margin:-14px 0 16px">a year, after two tanks are retired</p></div>
     </div>
     <div class="go" style="--d:.3s">
       <div class="up" id="up"><div class="bline" id="bl"><span>$1.5B defence budget</span></div></div><div class="yl" id="uyl"></div>
@@ -634,8 +634,8 @@ dep.insertAdjacentHTML('beforeend',units.map((u,n)=>{const [c,r,w,h]=u.b,col=U[u
   return `<div class="box${u.dash?' dash':''}" id="b${n}" style="${pc(c,r,w,h)};--c:${col}">${u.fac?'<div class="build" id="bld"></div>':''}</div><div class="ic" id="i${n}" style="${icon};--c:${col}">${svg(u.t)}</div>`}).join(''));
 document.getElementById('keys').innerHTML=Object.entries(U).map(([k,[n,c]])=>`<span><i style="background:${c}">${svg(k)}</i>${n}</span>`).join('');
 const yEl=document.getElementById('years');yEl.innerHTML=yrs.map(y=>`<button data-y="${y}">${y}</button>`).join('');
-const pay={2027:2118,2028:2118,2029:2137,2030:2137,2031:2136},TOT=10646;
-const logs={2027:['1 fighter jet squadron at Capital Airport','4 air-defence batteries over industry and the dam','8 tank companies','1 radar network in the western mountains','Drone factory starts building'],2028:['Drone factory still under construction','Same cover, running costs only'],2029:['Factory ready: 8 interceptor drones go up','East City and west Midtown tanks retired, drones take over','Running costs fall to $0.67B a year'],2030:['Full shield in place'],2031:['Full shield in place, last instalments paid']};
+const pay={2027:7110,2028:710,2029:830,2030:670,2031:670},TOT=9990;
+const logs={2027:['1 fighter jet squadron at Capital Airport','4 air-defence batteries over industry and the dam','8 tank companies','1 radar network in the western mountains','Drone factory starts building'],2028:['Drone factory still under construction','Same cover, running costs only'],2029:['Factory ready: 8 interceptor drones go up','East City and west Midtown tanks retired, drones take over','Running costs fall to $0.67B a year'],2030:['Full shield in place, running costs only'],2031:['Full shield in place, running costs only']};
 let spent=0,curY=0;
 function setYear(y,anim){
   curY=y;yEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.y==y));
