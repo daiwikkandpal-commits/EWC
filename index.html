@@ -173,7 +173,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
   <div class="years go" style="--d:.3s" id="years"></div>
   <div class="wrap">
     <div class="side">
-      <p>Spent so far, with instalments</p><div class="v" id="spent">$0M</div>
+      <p>Spent so far, with instalments</p><div class="v" id="spent">$0.00B</div>
       <div class="meter"><div id="bar"></div></div>
       <ul id="log"></ul>
     </div>
@@ -269,7 +269,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
 </style>
 <section class="scene">
   <h2 class="go">Paid for without a spike in any single year</h2>
-  <p class="sub go" style="--d:.15s">Instalments spread the cost evenly. Each brick is $100M: the $1.5B defence budget first, then the top-up from the healthcare fund.</p>
+  <p class="sub go" style="--d:.15s">Instalments spread the cost evenly. Each brick is $0.1B: the $1.5B defence budget first, then the top-up from the healthcare fund.</p>
   <div class="wrap">
     <div class="side">
       <div class="go" style="--d:.4s"><p>Total cost, 2027 to 2031</p><div class="v" data-n="10.65" data-f="b2">$0B</div></div>
@@ -480,8 +480,8 @@ function grid(el,mode){
   el.addEventListener('mouseover',e=>{const t=e.target.closest('.tile');el.querySelectorAll('.hl').forEach(z=>z.classList.remove('hl'));if(t){const g=cells[t.dataset.i].g;groups[g].cells.forEach(y=>el.querySelector(`[data-i="${y.i}"]`)?.classList.add('hl'))}});
   el.addEventListener('mouseleave',()=>el.querySelectorAll('.hl').forEach(z=>z.classList.remove('hl')));
 }
-const fm={b0:v=>'$'+v.toFixed(0)+'B',b1:v=>'$'+v.toFixed(1)+'B',b2:v=>'$'+v.toFixed(2)+'B',pc:v=>Math.round(v)+'%',p1:v=>v.toFixed(1)+'%',m:v=>'$'+Math.round(v).toLocaleString()+'M',d2:v=>'$'+v.toFixed(2),i:v=>Math.round(v).toLocaleString()};
-const money=v=>v>=1000?'$'+(v/1000).toFixed(2)+'B':'$'+Math.round(v)+'M';
+const fm={b0:v=>'$'+v.toFixed(0)+'B',b1:v=>'$'+v.toFixed(1)+'B',b2:v=>'$'+v.toFixed(2)+'B',pc:v=>Math.round(v)+'%',p1:v=>v.toFixed(1)+'%',m:v=>'$'+Math.round(v).toLocaleString()+'M',bm:v=>'$'+(v/1000).toFixed(2)+'B',d2:v=>'$'+v.toFixed(2),i:v=>Math.round(v).toLocaleString()};
+const money=v=>'$'+(v/1000).toFixed(2)+'B';
 function count(el,from,to,ms=1200,f=fm.b1){const t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;el.textContent=f(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(g)};cancelAnimationFrame(el._r);el._r=requestAnimationFrame(g)}
 let timers=[];const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 
@@ -606,7 +606,7 @@ const terms=`<rect x="0" y="0" width="210" height="290" rx="6" fill="#F5EDE9"/><
  <text x="16" y="28" style="fill:#171316;font:600 16px 'Source Serif 4',serif">Oil supply contract</text>
  <text x="16" y="72" style="fill:#512E3D;font-size:12px">Buyer</text><text x="16" y="90" style="fill:#171316;font:600 14px Inter">Northland</text>
  <text x="16" y="120" style="fill:#512E3D;font-size:12px">Term</text><text x="16" y="138" style="fill:#171316;font:600 14px Inter">5 years, 2027 to 2031</text>
- <text x="16" y="168" style="fill:#512E3D;font-size:12px">Revenue to Centerland</text><text x="16" y="190" style="fill:#171316;font:600 20px 'Source Serif 4',serif">$350M a year</text>
+ <text x="16" y="168" style="fill:#512E3D;font-size:12px">Revenue to Centerland</text><text x="16" y="190" style="fill:#171316;font:600 20px 'Source Serif 4',serif">$0.35B a year</text>
  <text x="16" y="210" style="fill:#512E3D;font-size:12px">$1.75B in total</text>
  <text x="16" y="240" style="fill:#512E3D;font-size:12px">Condition: reopen the refinery</text>
  <line x1="16" y1="272" x2="130" y2="272" stroke="#A66B78"/><text x="16" y="268" style="fill:#A66B78;font:italic 13px 'Source Serif 4',serif">x</text>`;
@@ -635,7 +635,7 @@ dep.insertAdjacentHTML('beforeend',units.map((u,n)=>{const [c,r,w,h]=u.b,col=U[u
 document.getElementById('keys').innerHTML=Object.entries(U).map(([k,[n,c]])=>`<span><i style="background:${c}">${svg(k)}</i>${n}</span>`).join('');
 const yEl=document.getElementById('years');yEl.innerHTML=yrs.map(y=>`<button data-y="${y}">${y}</button>`).join('');
 const pay={2027:2118,2028:2118,2029:2137,2030:2137,2031:2136},TOT=10646;
-const logs={2027:['1 fighter jet squadron at Capital Airport','4 air-defence batteries over industry and the dam','8 tank companies','1 radar network in the western mountains','Drone factory starts building'],2028:['Drone factory still under construction','Same cover, running costs only'],2029:['Factory ready: 8 interceptor drones go up','East City and west Midtown tanks retired, drones take over','Running costs fall to $670M a year'],2030:['Full shield in place'],2031:['Full shield in place, last instalments paid']};
+const logs={2027:['1 fighter jet squadron at Capital Airport','4 air-defence batteries over industry and the dam','8 tank companies','1 radar network in the western mountains','Drone factory starts building'],2028:['Drone factory still under construction','Same cover, running costs only'],2029:['Factory ready: 8 interceptor drones go up','East City and west Midtown tanks retired, drones take over','Running costs fall to $0.67B a year'],2030:['Full shield in place'],2031:['Full shield in place, last instalments paid']};
 let spent=0,curY=0;
 function setYear(y,anim){
   curY=y;yEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.y==y));
@@ -644,22 +644,22 @@ function setYear(y,anim){
     later(delay,()=>{b.classList.toggle('in',on);ic.classList.toggle('in',on)})});
   document.getElementById('bld').style.width=y>=2029?'100%':y==2028?'60%':'25%';
   const tot=yrs.filter(v=>v<=y).reduce((s,v)=>s+pay[v],0);
-  count(document.getElementById('spent'),spent,tot,900,fm.m);spent=tot;
+  count(document.getElementById('spent'),spent,tot,900,fm.bm);spent=tot;
   document.getElementById('bar').style.width=(tot/TOT*100)+'%';
-  document.getElementById('log').innerHTML=`<li><b>${y}: $${pay[y].toLocaleString()}M</b></li>`+logs[y].map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('log').innerHTML=`<li><b>${y}: $${(pay[y]/1000).toFixed(2)}B</b></li>`+logs[y].map(t=>`<li>${t}</li>`).join('');
 }
 yEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;timers.forEach(clearTimeout);timers=[];setYear(+b.dataset.y,1)});
 
 /* scene 5 */
 const top={2027:618,2028:618,2029:637,2030:637,2031:636};
-document.getElementById('stack').innerHTML=yrs.map(y=>{const tot=1500+top[y],nb=Math.round(tot/100);return `<div class="colm" style="--h:${nb/23*100}%">${Array.from({length:nb},(_,i)=>`<div class="brick${i>=15?' h':''}"></div>`).join('')}<span>$${tot.toLocaleString()}M</span></div>`}).join('');
+document.getElementById('stack').innerHTML=yrs.map(y=>{const tot=1500+top[y],nb=Math.round(tot/100);return `<div class="colm" style="--h:${nb/23*100}%">${Array.from({length:nb},(_,i)=>`<div class="brick${i>=15?' h':''}"></div>`).join('')}<span>$${(tot/1000).toFixed(2)}B</span></div>`}).join('');
 document.getElementById('yl').innerHTML=yrs.map(y=>`<span>${y}</span>`).join('');
 
 
 /* upfront costs */
 const UP={2027:[6400,710],2028:[0,710],2029:[160,670],2030:[0,670],2031:[0,670]},UMAX=7500;
 const upEl=document.getElementById('up');
-upEl.insertAdjacentHTML('beforeend',yrs.map(y=>{const [b,o]=UP[y],t=b+o,ins=1500+top[y];return `<div class="ucol"><div class="seg op" data-h="${o/UMAX*100}"></div><div class="seg bu" data-h="${b/UMAX*100}"></div><div class="lab" data-b="${t/UMAX*100}" data-v="${t}">$0M</div></div>`}).join(''));
+upEl.insertAdjacentHTML('beforeend',yrs.map(y=>{const [b,o]=UP[y],t=b+o,ins=1500+top[y];return `<div class="ucol"><div class="seg op" data-h="${o/UMAX*100}"></div><div class="seg bu" data-h="${b/UMAX*100}"></div><div class="lab" data-b="${t/UMAX*100}" data-v="${t}">$0.00B</div></div>`}).join(''));
 document.getElementById('bl').style.bottom=(1500/UMAX*100)+'%';
 document.getElementById('uyl').innerHTML=yrs.map(y=>`<span>${y}</span>`).join('');
 /* scene 6 */
@@ -680,7 +680,7 @@ const plays=[
      later(4300,()=>{s.querySelectorAll('.sl').forEach((p,i)=>{p.style.transition='opacity .6s';p.style.opacity=i==0||i==4?.12:.5});u.getBoundingClientRect();u.style.transition='stroke-dashoffset 1.4s ease-in-out';u.style.strokeDashoffset=0;document.getElementById('usa').style.opacity=1});
      const a=document.getElementById('avgP');a.textContent='0%';later(5200,()=>count(a,0,ours.reduce((x,y)=>x+y)/5,1000,fm.p1))},
  s=>{const n=document.getElementById('nReg');n.textContent='0';later(500,()=>count(n,0,cells.length,1200,fm.i));s.querySelectorAll('.side [data-n]').forEach((el,i)=>{el.textContent='$0B';later(900+i*400,()=>count(el,0,+el.dataset.n,1200,fm[el.dataset.f||'b1']))})},
- s=>{spent=0;curY=0;units.forEach((u,n)=>{document.getElementById('b'+n).classList.remove('in');document.getElementById('i'+n).classList.remove('in')});document.getElementById('spent').textContent='$0M';document.getElementById('bar').style.width='0';document.getElementById('log').innerHTML='';yEl.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+ s=>{spent=0;curY=0;units.forEach((u,n)=>{document.getElementById('b'+n).classList.remove('in');document.getElementById('i'+n).classList.remove('in')});document.getElementById('spent').textContent='$0.00B';document.getElementById('bar').style.width='0';document.getElementById('log').innerHTML='';yEl.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
      later(700,()=>setYear(2027,1));later(6200,()=>setYear(2028,1));later(8600,()=>setYear(2029,1));later(11600,()=>setYear(2030,1));later(13400,()=>setYear(2031,1))},
  s=>{s.querySelectorAll('.flip').forEach(f=>f.classList.remove('done'));s.querySelectorAll('.cnt').forEach((el,i)=>{el.textContent=fm[el.dataset.f](0);later(800+i*300,()=>count(el,0,+el.dataset.n,1000,fm[el.dataset.f]))});
      s.querySelectorAll('.flip').forEach((f,i)=>later(4200+i*1600,()=>f.classList.add('done')));
@@ -691,9 +691,9 @@ const plays=[
      s.querySelectorAll('.pp').forEach((p,k)=>{if(k<83)later(3400+k*22,()=>p.classList.add('on'))});later(3400,()=>count(document.getElementById('pct83'),0,83,1800,fm.pc));
      later(5400,()=>{document.getElementById('pol').style.opacity=1;s.querySelectorAll('.fog').forEach(f=>f.classList.add('in'))});
      later(7000,()=>ct.classList.add('torn'));later(7700,()=>sc.classList.add('done'))},
- s=>{s.querySelectorAll('.seg').forEach(x=>x.style.height=0);s.querySelectorAll('.lab').forEach(x=>{x.style.opacity=0;x.style.bottom=0;x.textContent='$0M'});s.querySelectorAll('.ghost').forEach(x=>x.style.opacity=0);document.getElementById('bl').style.opacity=0;
+ s=>{s.querySelectorAll('.seg').forEach(x=>x.style.height=0);s.querySelectorAll('.lab').forEach(x=>{x.style.opacity=0;x.style.bottom=0;x.textContent='$0.00B'});s.querySelectorAll('.ghost').forEach(x=>x.style.opacity=0);document.getElementById('bl').style.opacity=0;
      later(500,()=>document.getElementById('bl').style.opacity=1);
-     s.querySelectorAll('.ucol').forEach((c,i)=>later(900+i*350,()=>{const o=c.querySelector('.op'),b=c.querySelector('.bu'),l=c.querySelector('.lab');o.style.height=o.dataset.h+'%';b.style.height=b.dataset.h+'%';l.style.opacity=1;l.style.bottom=`calc(${l.dataset.b}% + 8px)`;count(l,0,+l.dataset.v,1100,fm.m)}));
+     s.querySelectorAll('.ucol').forEach((c,i)=>later(900+i*350,()=>{const o=c.querySelector('.op'),b=c.querySelector('.bu'),l=c.querySelector('.lab');o.style.height=o.dataset.h+'%';b.style.height=b.dataset.h+'%';l.style.opacity=1;l.style.bottom=`calc(${l.dataset.b}% + 8px)`;count(l,0,+l.dataset.v,1100,fm.bm)}));
      s.querySelectorAll('.v[data-n]').forEach((el,i)=>{el.textContent='$0B';later(700+i*400,()=>count(el,0,+el.dataset.n,1200,fm.b2))})},
  s=>{s.querySelectorAll('.brick').forEach(b=>b.classList.remove('in'));s.querySelectorAll('.colm').forEach(c=>c.classList.remove('done'));
      s.querySelectorAll('.colm').forEach((c,ci)=>{const bs=c.querySelectorAll('.brick');bs.forEach((b,i)=>later(500+ci*220+i*70,()=>b.classList.add('in')));later(500+ci*220+bs.length*70+500,()=>c.classList.add('done'))});
