@@ -47,6 +47,66 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
 <main>
 
 <style>
+.i1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;height:100%}
+.i1 h2{font-size:60px;max-width:16ch;line-height:1.02}
+.yrs{font:600 120px/1 "Source Serif 4",serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.yrs small{font-size:30px;color:var(--ink);margin-left:10px}
+.peace{position:relative;height:14px;border-radius:7px;background:var(--card);overflow:hidden;margin:18px 0 6px;max-width:560px}
+.peace div{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--sec),var(--acc));transition:width 2.4s cubic-bezier(.3,.6,.2,1)}
+.peace svg{position:absolute;right:0;top:-6px;height:26px;opacity:0;transition:opacity .2s}
+.pl{display:flex;justify-content:space-between;max-width:560px;font-size:13px;color:var(--mute)}
+.q{font:italic 500 30px/1.3 "Source Serif 4",serif;color:var(--acc);max-width:24ch;margin-top:34px}
+.bord text{font:13px Inter,sans-serif;fill:var(--mute)}
+.sold{opacity:0}
+.sold.in{animation:march 1.4s var(--d) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes march{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+.bl{stroke-dasharray:8 8;animation:inc 1s linear infinite}
+.alarm{animation:alarm 1.2s ease-in-out infinite}
+@keyframes alarm{50%{opacity:.25}}
+</style>
+<section class="scene">
+  <div class="i1">
+    <div>
+      <div class="go" style="--d:.2s"><div class="yrs"><span id="py">0</span><small>years of peace</small></div>
+        <div class="peace"><div id="pbar"></div><svg viewBox="0 0 40 26" id="crack"><path d="M20 0l-6 9 8 4-7 13" stroke="#F5EDE9" stroke-width="3" fill="none"/></svg></div>
+        <div class="pl"><span>1997</span><span>2026</span></div></div>
+      <h2 class="go" style="--d:2.9s;margin-top:30px">All undone by one speculation.</h2>
+      <p class="sub go" style="--d:3.4s;font-size:19px;max-width:42ch">Centerland, an economic haven, now finds itself in the middle of a major geopolitical tension.</p>
+      <p class="q go" style="--d:7.4s">How can Centerland use its scarce resources to protect itself from a war that may never come?</p>
+    </div>
+    <div class="go" style="--d:3.6s">
+      <svg id="border" class="bord" viewBox="0 0 700 560" width="100%"></svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.i2 .kick{font-size:17px;color:var(--acc);margin:0 0 10px}
+.i2 h2{font-size:58px;max-width:28ch}
+.dbar{margin:26px 0 10px}
+.dbar p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:16px;color:var(--mute)}
+.dbar p b{font:600 28px "Source Serif 4",serif;color:var(--ink)}
+.dbar .t{height:46px;border-radius:8px;background:var(--card);overflow:hidden;box-shadow:inset 0 3px 10px rgba(0,0,0,.4)}
+.dbar .f{height:100%;width:0;border-radius:8px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.gap{font-size:15px;color:var(--acc);margin-top:4px;opacity:0;transition:opacity .5s}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.cards3>div{background:linear-gradient(180deg,rgba(41,32,39,.95),rgba(41,32,39,.35));border:1px solid var(--rule);border-top:3px solid var(--acc);border-radius:0 0 14px 14px;padding:22px 24px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.cards3 p{margin:0;color:var(--mute);font-size:16px}
+.cards3 .big{font-size:76px;margin:6px 0}
+</style>
+<section class="scene i2">
+  <p class="kick go" style="--d:.1s">Team Market Maverik · Bartley and Associates</p>
+  <h2 class="go" style="--d:.25s">Our proposal: invest $10.6B from 2027 to 2031 to protect Centerland</h2>
+  <div class="dbar go" style="--d:.8s"><p><span>Expected economic damage, doing nothing</span><b id="db0">$0B</b></p><div class="t"><div class="f" id="df0" style="background:linear-gradient(90deg,#512E3D,#A66B78)"></div></div></div>
+  <div class="dbar go" style="--d:1.2s"><p><span>With our plan</span><b id="db1" class="a">$0B</b></p><div class="t"><div class="f" id="df1" style="background:linear-gradient(90deg,#A66B78,#D9BBAA)"></div></div><div class="gap" id="dgap">$30.91B of damage avoided</div></div>
+  <div class="cards3">
+    <div class="go" style="--d:3.4s"><p>Invested over five years</p><div class="big" data-n="10.6" data-f="b1">$0B</div><p>2027 to 2031</p></div>
+    <div class="go" style="--d:3.8s"><p>Less economic damage from war</p><div class="big a" data-n="44.5" data-f="p1">0%</div><p>$69.45B down to $38.54B</p></div>
+    <div class="go" style="--d:4.2s"><p>Damage avoided for every $1 spent</p><div class="big" data-n="2.90" data-f="d2">$0</div><p>a strong return on defence</p></div>
+  </div>
+</section>
+
+<style>
 .w1{grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.w1{grid-template-columns:450px minmax(0,1fr)}}
 .ptab{display:grid;grid-template-columns:minmax(0,1.95fr) repeat(5,minmax(0,1fr));gap:6px;align-items:center}
 .ptab .hd{font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px}
@@ -79,6 +139,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
     <div class="go" style="--d:.3s"><svg id="spread" viewBox="0 0 900 300" width="100%"></svg></div>
   </div>
 </section>
+
 
 <style>
 .ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -181,6 +242,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
     <div>
       <div class="stage" style="max-width:1200px;margin:-10px auto 0"><div class="map" id="deploy"></div></div>
       <div class="keys lk" id="keys" style="justify-content:center;margin-top:0"></div>
+      <div class="chips go" style="--d:1.2s;justify-content:center;margin-top:8px" id="chips2"></div>
     </div>
   </div>
 </section>
@@ -364,6 +426,28 @@ input[type=range]{width:min(100%,480px);height:44px;accent-color:var(--acc)}
 .prot i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
 .prot i svg{width:13px;height:13px;fill:var(--bg)}
 .saved{margin-top:16px;font:600 22px "Source Serif 4",serif;color:var(--acc)}
+.art{position:relative}
+.mod.hubmode{display:block;width:auto;max-height:none;overflow:visible;background:transparent;border:0;animation:none}
+.hub{display:grid;grid-template-columns:1fr 1.45fr 1fr;grid-template-rows:1fr 1.45fr 1fr;gap:12px;width:min(1560px,96vw);height:min(94vh,900px)}
+.ht{display:flex;flex-direction:column;min-height:0;background:radial-gradient(120% 90% at 50% 100%,var(--sec),var(--card) 75%);border:1px solid var(--rule);border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45);opacity:0;animation:hubin .6s var(--d) cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes hubin{from{opacity:0;transform:scale(.85) translateY(16px)}to{opacity:1;transform:none}}
+.ht svg{flex:1;min-height:0;width:100%}
+.ht .tx{padding:6px 12px 9px;display:grid;gap:1px;background:rgba(23,19,22,.55)}
+.ht b{font:600 17px "Source Serif 4",serif}.ht span{font-size:12px;color:var(--mute)}
+.ht em{font-style:normal;font-size:13px}.ht i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc)}
+.ht.ctr{border:2px solid var(--acc);box-shadow:0 0 0 6px rgba(217,187,170,.12),0 30px 60px rgba(0,0,0,.6)}
+.ht.ctr b{font-size:30px}.ht.ctr em,.ht.ctr i{font-size:16px}.ht.ctr span{font-size:14px}
+.ht.hl:not(.ctr){border-color:var(--acc)}
+.mod.hubmode .x{top:-6px;right:-6px;z-index:5}
+
+.av{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:rgba(23,19,22,.7);color:var(--ink);font-size:24px;cursor:pointer;z-index:3}
+.av.l{left:10px}.av.r{right:10px}.av:hover,.av:focus-visible{background:var(--sec);outline:none}
+.strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:12px 16px 16px;border-top:1px solid var(--rule)}
+.mini{padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;overflow:hidden;cursor:pointer;opacity:0;animation:pop .4s var(--d) cubic-bezier(.3,1.5,.5,1) forwards;transition:border-color .2s,translate .2s}
+.mini:hover{translate:0 -3px;border-color:var(--mid)}.mini.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.mini svg{display:block;width:100%;background:radial-gradient(120% 90% at 50% 100%,var(--sec),var(--bg) 70%)}
+.mini b{display:block;font-size:11px;font-weight:600;padding:5px 7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{display:block;font-size:11px;color:var(--acc);padding:0 7px 6px;min-height:20px}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
 .x:focus-visible{outline:2px solid var(--acc)}
 /* art animations */
@@ -408,7 +492,7 @@ nav button:focus-visible{outline:2px solid var(--acc)}
 nav span{font-size:13px;color:var(--mute);padding:0 6px}
 body.rec nav,body.rec .draft,body.rec .note,body.rec .hint{opacity:0}
 </style>
-<nav><button id="prev" aria-label="Previous scene">‹</button><span id="pos">1 / 9</span><button id="rep" aria-label="Replay scene">↻</button><button id="next" aria-label="Next scene">›</button></nav>
+<nav><button id="prev" aria-label="Previous scene">‹</button><span id="pos">1 / 11</span><button id="rep" aria-label="Replay scene">↻</button><button id="next" aria-label="Next scene">›</button></nav>
 
 <script>
 {
@@ -477,7 +561,7 @@ function grid(el,mode){
       return `<div class="tile" data-i="${x.i}" style="${tileCss(x)}background:${col};--af:${x.k=='W'?col:RISK[lvl(p.d1)]};--t:${(x.c/C*2.6).toFixed(2)}s;--d:${d.toFixed(2)}s"></div>`}
     else{col=LAND[x.k];d=x.c*.012+.1}
     return `<div class="tile" data-i="${x.i}" style="${tileCss(x)}background:${col};--d:${d.toFixed(2)}s"></div>`}).join(''));
-  el.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openGroup(cells[t.dataset.i].g,el.id=='deploy'?curY||2031:2031)});
+  el.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;if(el.id=='deploy')openHub(curY||2031,groups[cells[t.dataset.i].g].name);else openGroup(cells[t.dataset.i].g,2031)});
   el.addEventListener('mouseover',e=>{const t=e.target.closest('.tile');el.querySelectorAll('.hl').forEach(z=>z.classList.remove('hl'));if(t){const g=cells[t.dataset.i].g;groups[g].cells.forEach(y=>el.querySelector(`[data-i="${y.i}"]`)?.classList.add('hl'))}});
   el.addEventListener('mouseleave',()=>el.querySelectorAll('.hl').forEach(z=>z.classList.remove('hl')));
 }
@@ -526,6 +610,7 @@ function overlay(st){
 }
 const ov=document.getElementById('ov'),mod=document.getElementById('mod');
 let lastFocus=null;
+const FOCUS=['Capital','Mine','Steel Works','Oil Refinery','Power Station','Data Centre','East City','Capital Bridge','University'];let curG=2031;
 function openGroup(g,year){
   const G=groups[g];lastFocus=document.activeElement;
   let v=0,d0=0,d1=0;const has={},cnt={};let tank=0,rad=0;
@@ -557,7 +642,19 @@ function openGroup(g,year){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{q('mb0').style.width='100%';setTimeout(()=>q('mb1').style.width=(d0?d1/d0*100:100)+'%',500)}));
   setTimeout(()=>{if(d0-d1>0.5)q('msv').textContent=`${money(d0-d1)} saved in a year of war (${Math.round((1-d1/d0)*100)}% less)`},1500);
 }
-function closeM(){ov.classList.remove('on');mod.innerHTML='';lastFocus?.focus()}
+function closeM(){ov.classList.remove('on');mod.classList.remove('hubmode');mod.innerHTML='';lastFocus?.focus()}
+const HUB=['Mine','Steel Works','Oil Refinery','Power Station','Capital','Data Centre','East City','Capital Bridge','University'];
+function openHub(year,hl){
+  lastFocus=document.activeElement;mod.classList.add('hubmode');
+  mod.innerHTML=`<button class="x" id="mx" aria-label="Close">×</button><div class="hub">${HUB.map((n,i)=>{const g=groups.findIndex(x=>x.name==n),G=groups[g];
+    let v=0,d0=0,d1=0;const has={};let tank=0,rad=0;
+    G.cells.forEach(x=>{const p=protect(x,year);v+=VAL[x.k];d0+=p.d0;d1+=p.d1;if(p.best)has[p.best.t]=1;if(p.tank)tank++;if(p.rad&&p.best)rad=1});
+    const aer=has.jet?'jet':has.ad?'ad':has.drone?'drone':null,t=G.cells[0].t,p0=d0/v,p1=d1/v;
+    const prot=[has.jet&&'Jets',has.ad&&'Air defence',has.drone&&'Drones',rad&&'Radar',tank&&'Tanks'].filter(Boolean).join(' + ')||'No direct cover';
+    return `<div class="ht${n=='Capital'?' ctr':''}${n==hl?' hl':''}" style="--d:${n=='Capital'?0:.15+i*.08}s"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMax meet">${scene(G.k,g*37+11)}${overlay({p0:P[t],aer,tank:tank>0,rad,has})}</svg>
+      <div class="tx"><b>${n}</b><span>${prot}</span><em>${Math.round(p0*100)}% → ${(p1*100).toFixed(p1<.1?1:0)}% chance of being hit</em><i>${money(d0-d1)} saved in a year of war · −${Math.round((1-d1/d0)*100)}%</i></div></div>`}).join('')}</div>`;
+  ov.classList.add('on');document.getElementById('mx').onclick=closeM;document.getElementById('mx').focus();
+}
 ov.addEventListener('click',e=>{if(e.target==ov)closeM()});
 
 /* scene 1 */
@@ -620,6 +717,18 @@ DL.innerHTML=`<defs><clipPath id="c1"><path d="${tear}"/></clipPath><clipPath id
   <text id="pct83" x="130" y="300" text-anchor="middle" style="fill:#F5EDE9;font:600 30px 'Source Serif 4',serif">0%</text>
   <text x="130" y="322" text-anchor="middle" style="font-size:13px">of citizens voted to end oil</text>
   <text id="pol" x="130" y="342" text-anchor="middle" style="font-size:13px;fill:#D9BBAA;opacity:0;transition:opacity .6s">and the pollution would fall on them</text></g>`;
+
+/* intro scenes */
+const BD=document.getElementById('border');
+{let h='';const r=rnd(7);
+ // Centerland side: glowing city tiles
+ for(let y=0;y<14;y++)for(let x=0;x<11;x++){const lit=r()>.72;h+=`<rect x="${20+x*24}" y="${70+y*30}" width="20" height="26" rx="3" fill="${lit?'#D9BBAA':'#292027'}" opacity="${lit?.85:1}"${lit?` class="tw" style="--d:${(r()*2.4).toFixed(2)}s"`:''}/>`}
+ h+=`<text x="150" y="40" text-anchor="middle" style="fill:#F5EDE9;font:600 18px 'Source Serif 4',serif">Centerland</text>`;
+ h+=`<line class="bl" x1="320" y1="50" x2="320" y2="530" stroke="#A66B78" stroke-width="3"/><text x="320" y="552" text-anchor="middle">Western border</text>`;
+ h+=`<circle class="alarm" cx="320" cy="290" r="40" fill="none" stroke="#D9BBAA" stroke-width="2" opacity=".6"/>`;
+ let k=0;for(let x=0;x<9;x++)for(let y=0;y<18;y++){const cx=360+x*36,cy=80+y*25;h+=`<g class="sold" style="--d:${(x*.12+y*.02).toFixed(2)}s"><circle cx="${cx}" cy="${cy}" r="4.5" fill="#A66B78"/><rect x="${cx-5}" y="${cy+5}" width="10" height="11" rx="4" fill="#512E3D"/></g>`;k++}
+ h+=`<text x="520" y="40" text-anchor="middle" style="fill:#F5EDE9;font:600 18px 'Source Serif 4',serif"><tspan id="mil">0</tspan> troops training</text>`;
+ BD.innerHTML=h;}
 /* scene 2 */
 const riskEl=document.getElementById('risk');grid(riskEl,'risk');landmarks(riskEl,0,1.4);
 const calls=[['Capital','10 regions · $13.2B exposed',23.5,10.4,2.0,1],['Mine and Steel Works','80% chance of being hit',2.8,6.4,2.4],['Power Station','80% chance of being hit',13.5,10.6,2.8,1],['Oil Refinery','$3.7B exposed',16.5,1.4,3.2]];
@@ -627,6 +736,7 @@ riskEl.insertAdjacentHTML('beforeend',calls.map(([n,t,c,r,d,b])=>`<div class="ca
 const chipNames=['Capital','Power Station','Oil Refinery','Mine','Steel Works','Data Centre','East City','Capital Bridge'];
 document.getElementById('chips').innerHTML=chipNames.map(n=>`<button data-g="${groups.findIndex(g=>g.name==n)}">${n}</button>`).join('');
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openGroup(+b.dataset.g,2031)});
+const c2=document.getElementById('chips2');c2.innerHTML=document.getElementById('chips').innerHTML;c2.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openHub(curY||2031,groups[+b.dataset.g].name)});
 
 /* scene 3 */
 const dep=document.getElementById('deploy');grid(dep,'land');landmarks(dep,1,.5);
@@ -675,6 +785,15 @@ function stress(){const k=+kEl.value,net=30.91*k-10.65;document.getElementById('
 kEl.addEventListener('input',stress);
 
 const plays=[
+ s=>{const py=document.getElementById('py'),pb=document.getElementById('pbar'),cr=document.getElementById('crack');py.textContent='0';pb.style.transition='none';pb.style.width='0';cr.style.opacity=0;s.querySelectorAll('.sold').forEach(x=>x.classList.remove('in'));document.getElementById('mil').textContent='0';
+     later(300,()=>{pb.getBoundingClientRect();pb.style.transition='width 2.4s cubic-bezier(.3,.6,.2,1)';pb.style.width='100%';count(py,0,30,2400,fm.i)});
+     later(2700,()=>{cr.style.opacity=1;pb.style.background='linear-gradient(90deg,#512E3D,#A66B78)'});
+     later(4200,()=>{s.querySelectorAll('.sold').forEach(x=>x.classList.add('in'));count(document.getElementById('mil'),0,45000,2600,fm.i)})},
+ s=>{['df0','df1'].forEach(id=>document.getElementById(id).style.width=0);['db0','db1'].forEach(id=>document.getElementById(id).textContent='$0B');document.getElementById('dgap').style.opacity=0;
+     later(900,()=>{document.getElementById('df0').style.width='100%';count(document.getElementById('db0'),0,69.45,1600,fm.b2)});
+     later(1500,()=>{document.getElementById('df1').style.width='100%';count(document.getElementById('db1'),0,69.45,1000,fm.b2)});
+     later(2700,()=>{document.getElementById('df1').style.width='55.5%';count(document.getElementById('db1'),69.45,38.54,1500,fm.b2);setTimeout(()=>document.getElementById('dgap').style.opacity=1,1200)});
+     s.querySelectorAll('.cards3 [data-n]').forEach((el,i)=>{el.textContent=fm[el.dataset.f](0);later(3600+i*400,()=>count(el,0,+el.dataset.n,1200,fm[el.dataset.f]))})},
  s=>{},
  s=>{s.querySelectorAll('.sl').forEach((p,i)=>{const l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.opacity=1;s.querySelectorAll('.tl')[i].setAttribute('opacity',0);later(600+i*700,()=>{p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1s ease-out';p.style.strokeDashoffset=0;s.querySelectorAll('.tl')[i].setAttribute('opacity',1)})});
      document.getElementById('usa').style.opacity=0;const u=document.getElementById('usl'),l=u.getTotalLength();u.style.transition='none';u.style.strokeDasharray=l;u.style.strokeDashoffset=l;
